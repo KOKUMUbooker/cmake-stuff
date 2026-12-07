@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION "3.19.2")
+
+project("CmakeHelloWorld")
+add_executable(${CMAKE_PROJECT_NAME} "main.cpp")
+
+project("SecondProject")
+add_executable(SecondProject "main2.cpp")
