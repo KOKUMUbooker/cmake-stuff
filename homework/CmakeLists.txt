@@ -1,4 +1,4 @@
 cmake_minimum_required(VERSION "3.19.2")
 
 project("Homework")
-add_executable(Homework main.cpp)
+add_executable(Homework main.cpp a.cpp a.h)
