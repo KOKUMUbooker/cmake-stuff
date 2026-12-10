@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.13.2)
+
+project(main1)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # Covers both main1 and profilerlib
+add_executable(main1 "src/main.cpp" "src/test.cpp")
+
+# Tell cmake where to look for the other cmake projects
+add_subdirectory("thirdparty/profilerlib")
+
+# Tell cmake where the header files to be used in your project are
+target_include_directories(main1 PUBLIC 
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/"
+    "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/profilerlib/include")
+
+# For linking a library to the executable, in case you had multiple project - you can append
+# them after "profilerlib" and separated by spaces
+target_link_libraries(main1 PRIVATE profilerlib)

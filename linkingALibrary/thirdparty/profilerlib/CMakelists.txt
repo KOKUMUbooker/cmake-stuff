@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.13)
+project(profilerlib)
+
+# Compile profilerlib.cpp into a static library instead of using INTERFACE
+add_library(profilerlib STATIC 
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/profilerlib.cpp"
+)
+target_include_directories(profilerlib PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+
+add_executable(profilelib_test "${CMAKE_CURRENT_SOURCE_DIR}/src/profilerlib_test.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/src/profilerlib.cpp")
+target_include_directories(profilelib_test PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
